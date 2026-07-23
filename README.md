@@ -7,13 +7,14 @@ No create/update/delete/reply tools are exposed — this connector is lookup-onl
 ## What you need
 
 - [Node.js](https://nodejs.org/) 20 or later (LTS recommended)
+- Git
 - A Freshdesk API key (see below)
 
 ## 1. Install
 
 ```bash
 git clone <this-repo-url>
-cd freshdesk-mcp
+cd Freshdesk-MCP-Claude
 npm install
 npm run build
 ```
