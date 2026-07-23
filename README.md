@@ -37,7 +37,7 @@ Edit `config.json`:
 }
 ```
 
-- **domain**: the subdomain from your Freshdesk URL. If you log in at `https://ovotrack.freshdesk.com`, the domain is `ovotrack`.
+- **domain**: the subdomain from your Freshdesk URL. If you log in at `https://acme.freshdesk.com`, the domain is `acme`.
 - **apiKey**: in Freshdesk, click your profile icon (top right) → **Profile Settings** → the API key is shown on the right-hand side of that page.
 
 `config.json` is gitignored — it's local to your machine and never committed.
