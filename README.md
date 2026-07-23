@@ -49,7 +49,23 @@ Edit `config.json`:
 
 ### Claude Desktop app  --  For Use Everyhere
 
-Open **Settings → Developer → Local MCP servers → Edit Config**. This opens `claude_desktop_config.json`. Add a `freshdesk` entry under `mcpServers` (merge with whatever is already there):
+⚠️ **Back up the file first.** Some versions of Claude Desktop will silently reset `claude_desktop_config.json` (dropping other settings and MCP servers) if it's ever saved with invalid JSON. Before editing, copy the file somewhere safe so a stray bracket doesn't cost you your whole config:
+
+```bash
+cp "%APPDATA%\Claude\claude_desktop_config.json" "%APPDATA%\Claude\claude_desktop_config.backup.json"
+```
+
+Now open **Settings → Developer → Local MCP servers → Edit Config** — this opens `claude_desktop_config.json` in your editor. **Do not replace the whole file.** Find the existing `"mcpServers": { ... }` block and add a `"freshdesk"` entry as a new sibling inside it, right after the opening `{`, with a comma after it. For example, if the file currently looks like this:
+
+```json
+{
+  "mcpServers": {
+    "some-other-server": { "command": "..." }
+  }
+}
+```
+
+change only the `mcpServers` block to:
 
 ```json
 {
@@ -57,15 +73,18 @@ Open **Settings → Developer → Local MCP servers → Edit Config**. This open
     "freshdesk": {
       "command": "node",
       "args": ["<absolute-path-to-this-repo>/dist/index.js"]
-    }
+    },
+    "some-other-server": { "command": "..." }
   }
 }
 ```
 **Use forward slashes even on Windows.**
 
-Replace `<absolute-path-to-this-repo>` with the actual path, e.g. `C:/Git/FreshDeskMCP/dist/index.js`. 
+Replace `<absolute-path-to-this-repo>` with the actual path, e.g. `C:/Git/Freshdesk-MCP-Claude/dist/index.js`. If `"mcpServers"` doesn't exist yet in your file, add it as its own top-level key instead.
 
-Restart Claude Desktop. `freshdesk` should now appear in the Local MCP servers list and its tools will be available in every chat.
+Before saving, paste the full file into a JSON validator (or your editor's built-in linter) to check for a missing/extra `{`, `}`, or `,` — this is the single most common way this file gets corrupted.
+
+Restart Claude Desktop. `freshdesk` should now appear in the Local MCP servers list and its tools will be available in every chat. If Claude Desktop won't start or the settings look wrong afterward, restore your backup copy and try again.
 
 ### Claude Code --  If you want it per-project
 
