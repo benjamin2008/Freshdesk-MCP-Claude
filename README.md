@@ -47,7 +47,7 @@ Edit `config.json`:
 
 ## 3. Add it to Claude
 
-### Claude Desktop app
+### Claude Desktop app  --  For Use Everyhere
 
 Open **Settings → Developer → Local MCP servers → Edit Config**. This opens `claude_desktop_config.json`. Add a `freshdesk` entry under `mcpServers` (merge with whatever is already there):
 
@@ -66,7 +66,7 @@ Replace `<absolute-path-to-this-repo>` with the actual path, e.g. `C:/Git/FreshD
 
 Restart Claude Desktop. `freshdesk` should now appear in the Local MCP servers list and its tools will be available in every chat.
 
-### Claude Code (per-project)
+### Claude Code --  If you want it per-project
 
 Add a `.mcp.json` file in your project root:
 
