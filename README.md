@@ -61,8 +61,8 @@ Open **Settings → Developer → Local MCP servers → Edit Config**. This open
   }
 }
 ```
-
-Replace `<absolute-path-to-this-repo>` with the actual path, e.g. `C:/Git/FreshDeskMCP/dist/index.js`. Use forward slashes even on Windows.
+**Use forward slashes even on Windows.**
+Replace `<absolute-path-to-this-repo>` with the actual path, e.g. `C:/Git/FreshDeskMCP/dist/index.js`. 
 
 Restart Claude Desktop. `freshdesk` should now appear in the Local MCP servers list and its tools will be available in every chat.
 
